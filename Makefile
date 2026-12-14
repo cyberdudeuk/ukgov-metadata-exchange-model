@@ -35,7 +35,7 @@ all: clean gen-project test serve
 install: $(INSTALL_STAMP)
 $(INSTALL_STAMP): pyproject.toml poetry.lock
 	@if [ -z $(POETRY) ]; then echo "Poetry could not be found. See https://python-poetry.org/docs/"; exit 2; fi
-	$(POETRY) install
+	$(POETRY) install -E docs
 	touch $(INSTALL_STAMP)
 
 update: pyproject.toml poetry.lock

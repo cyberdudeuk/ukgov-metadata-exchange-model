@@ -25,9 +25,17 @@ TOP_LEVEL = re.compile(r"^([A-Za-z_][\w-]*:|#|---|\.\.\.|$)")
 # identifiers, decided under issue #13.
 OLD_HOST = "co-cddo.github.io/ukgov-metadata-exchange-model"
 
+# Check 3 - docs deploy and Docker build failed on main (Dec 2026): Poetry 2.x tries
+# to install this repo as a package, and there is no package to install. The repo
+# is dependency-management only, so pyproject.toml must keep package-mode = false.
+PYPROJECT = ROOT / "pyproject.toml"
+PACKAGE_MODE = re.compile(r"^package-mode\s*=\s*false\s*$", re.M)
 
-def check(model_text: str, texts: dict) -> list:
+
+def check(model_text: str, texts: dict, pyproject: str = "package-mode = false") -> list:
     errors = []
+    if not PACKAGE_MODE.search(pyproject):
+        errors.append("docs/Docker install: pyproject.toml must set package-mode = false")
     for n, line in enumerate(model_text.splitlines(), 1):
         if not TOP_LEVEL.match(line) and not line.startswith((" ", "\t")):
             errors.append(f"#100 {MODEL.name}:{n}: unindented continuation line")
@@ -43,12 +51,13 @@ def self_test() -> None:
     bad_yaml = 'slots:\n  a:\n    description: "one\nNote two"\n'
     assert check(bad_yaml, {}), "check 1 did not catch an unindented continuation"
     assert check("id: x\n", {"f": f"see https://{OLD_HOST}/"}), "check 2 did not catch old host"
+    assert check("id: x\n", {}, pyproject="[tool.poetry]\nname = 'x'\n"), "check 3 did not catch package mode"
     assert not check("id: x\nslots:\n  a: b\n", {"f": "https://gds-dtx.github.io/"}), "false positive"
 
 
 if __name__ == "__main__":
     self_test()
     texts = {str(p.relative_to(ROOT)): p.read_text(encoding="utf-8") for p in TEXT_FILES if p.is_file()}
-    errs = check(MODEL.read_text(encoding="utf-8"), texts)
+    errs = check(MODEL.read_text(encoding="utf-8"), texts, PYPROJECT.read_text(encoding="utf-8"))
     print("\n".join(errs) or "All source checks passed")
     sys.exit(1 if errs else 0)

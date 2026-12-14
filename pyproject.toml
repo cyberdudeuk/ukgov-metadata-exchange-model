@@ -5,6 +5,7 @@ description = "A metadata model for describing data assets for exchanging betwee
 authors = ["Alasdair Gray <alasdair.gray@digital.cabinet-office.gov.uk>"]
 license = "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
 readme = "README.md"
+package-mode = false
 
 [tool.poetry.dependencies]
 python = "^3.10"
