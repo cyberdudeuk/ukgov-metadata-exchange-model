@@ -175,11 +175,11 @@ slots:
             - Title: A future of choices, a choice of futures: report of the Commission on Education planning  
             - Alternative Title: Worth Report (named after the head of the commission which wrote the report)
         2. Assured Income  
-            - Title: Assured Income for the Severely Handicapped Regulations  
+            - Title: Assured income for the severely handicapped regulations  
             - Alternative Title: AISH Regulations
         3. Family Size  
-            - Title (for a dataset): Family Size, UK, England and Wales, 2011  
-            - Alternative Title: Family Size
+            - Title (for a dataset): Family size, UK, England and Wales, 2011  
+            - Alternative Title: Family size
 
         Include special characters such as quotations marks, apostrophes, and accented characters, e.g. Métis.
   byteSize:
