@@ -8,7 +8,7 @@ description: |
   For more details relating to the development of this metadata model, please see the [about](about) page.
 license: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
 see_also:
-  - https://co-cddo.github.io/ukgov-metadata-exchange-model
+  - https://gds-dtx.github.io/ukgov-metadata-exchange-model
 
 prefixes:
   ukgov_metadata: https://w3id.org/co-cddo/ukgov-metadata-exchange-model/
@@ -345,9 +345,9 @@ slots:
     range: uriorcurie
   endpointURL:
     slot_uri: dcat:endpointURL
-    description: "The electronic location where the item (file) being described can be found. 
-Note that there could be a security risk in sharing the endpoint URL for internal services, e.g. hackers can target the endpoint if they become aware of it.
-"
+    description: >-
+      The electronic location where the item (file) being described can be found.
+      Note that there could be a security risk in sharing the endpoint URL for internal services, e.g. hackers can target the endpoint if they become aware of it.
     range: uri
   identifier:
     slot_uri: dct:identifier

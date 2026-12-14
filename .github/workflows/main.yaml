@@ -28,7 +28,10 @@ jobs:
         uses: snok/install-poetry@v1.3
 
       - name: Install dependencies
-        run: poetry install --no-interaction --no-root
+        run: poetry install --no-interaction --no-root -E docs
+
+      - name: Run source checks
+        run: python tools/check_source.py
 
       - name: Run test suite
         run: make test
